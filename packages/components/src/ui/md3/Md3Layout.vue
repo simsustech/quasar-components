@@ -1,5 +1,9 @@
 <template>
-  <q-layout v-if="ready" view="lHh Lpr lFf">
+  <!-- Rendered unconditionally. A layout behind `v-if="ready"` (a flag an app sets from
+       `onMounted`) is a layout the server never sends: the document arrives with an empty body and
+       the client hydrates a markup it has to invent, which every component reading `$q.screen`
+       reports as a mismatch. `ready` stays declared for callers and is ignored. -->
+  <q-layout view="lHh Lpr lFf">
     <q-header>
       <q-toolbar>
         <q-btn
@@ -103,6 +107,7 @@ import { QDrawer } from 'quasar'
 import { onClickOutside } from '@vueuse/core'
 
 interface Props {
+  /** Deprecated and ignored: the layout renders from the first frame so SSR and the client agree. */
   ready?: boolean
 }
 
