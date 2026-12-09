@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "typescript": "6.0.3",
-    "unocss": "^66.12.0"
+    "unocss": "^66.14.0"
   },
   "peerDependencies": {
     "unocss": "^66.12.0",
