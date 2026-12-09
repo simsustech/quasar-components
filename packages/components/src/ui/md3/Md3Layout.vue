@@ -6,8 +6,11 @@
   <q-layout view="lHh Lpr lFf">
     <q-header>
       <q-toolbar>
+        <!-- The breakpoint is CSS, not `$q.screen`: a render that reads the screen renders
+             differently on the server (which has no viewport) than at hydration. -->
         <q-btn
-          v-if="!miniState && !$q.screen.gt.sm"
+          v-if="!miniState"
+          class="lt-sm"
           flat
           dense
           round
@@ -24,7 +27,7 @@
       ref="drawerRef"
       class="!pt-0"
       :model-value="leftDrawerOpen"
-      :width="drawerWidth"
+      :width="360"
       :mini-width="80"
       :mini="miniState"
       mini-to-overlay
@@ -80,8 +83,8 @@
     </q-drawer>
 
     <div
-      v-if="showScrim"
-      class="fullscreen q-drawer__backdrop"
+      v-if="!miniState"
+      class="fullscreen q-drawer__backdrop gt-sm"
       aria-hidden="true"
       style="position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.32)"
       @click="toggleLeftDrawer(false)"
@@ -124,15 +127,9 @@ const drawerRef = ref<QDrawer>()
 const leftDrawerOpen = ref(false)
 const miniState = ref(false)
 
-const drawerWidth = computed(() => {
-  return $q.screen.lt.sm ? 300 : 360
-})
-
 // MD3: when the rail is expanded on desktop, the drawer is a modal overlay
 // covering the content — show a scrim behind it (Quasar only renders its own
 // backdrop below the breakpoint)
-const showScrim = computed(() => $q.screen.gt.sm && !miniState.value)
-
 // Small screen: toggle leftDrawerOpen, large screen: toggle miniState
 // Prevent unresponsiveness with screen changes and drawer opened
 watch(
