@@ -12,7 +12,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.12",
+    "@fastify/static": "^11.0.0",
     "@quasar/extras": "^2.1.0",
     "@simsustech/quasar-components": "^0.13.0",
     "@simsustech/quasar-components-preset": "workspace:*",

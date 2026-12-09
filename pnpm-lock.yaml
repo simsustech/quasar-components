@@ -98,8 +98,8 @@ importers:
   packages/dev:
     dependencies:
       '@fastify/static':
-        specifier: ^10.1.12
-        version: 10.1.12
+        specifier: ^11.0.0
+        version: 11.0.0
       '@quasar/extras':
         specifier: ^2.1.0
         version: 2.1.0
@@ -145,7 +145,7 @@ importers:
         version: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1)
       vitrify:
         specifier: ^0.32.0
-        version: 0.32.0(@fastify/static@10.1.12)(@oxc-project/types@0.153.0)(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@types/node@26.6.11)(animate.css@4.1.1)(fastify@5.12.8)(jiti@2.7.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(quasar@2.36.0)(rollup@4.63.5)(srvx@1.0.8)(supports-color@5.5.0)(terser@5.51.2)(typescript@6.0.3)(vue-router@5.6.1(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.2.16)(rollup@4.63.5)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-build@7.4.1(supports-color@5.5.0))(yaml@2.9.1)
+        version: 0.32.0(@fastify/static@11.0.0)(@oxc-project/types@0.153.0)(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@types/node@26.6.11)(animate.css@4.1.1)(fastify@5.12.8)(jiti@2.7.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(quasar@2.36.0)(rollup@4.63.5)(srvx@1.0.8)(supports-color@5.5.0)(terser@5.51.2)(typescript@6.0.3)(vue-router@5.6.1(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.2.16)(rollup@4.63.5)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-build@7.4.1(supports-color@5.5.0))(yaml@2.9.1)
 
   packages/preset:
     dependencies:
@@ -906,8 +906,8 @@ packages:
   '@fastify/send@4.2.1':
     resolution: {integrity: sha512-zOB8L9z444PnGbd1Nd7gNXPz/7bnDR8Z4KNTNSwLVQuE3cTGsU9qUj1N4SjXKK0Tq4cauZYTwB+tqvlqosuKsw==}
 
-  '@fastify/static@10.1.12':
-    resolution: {integrity: sha512-D0pmf8OgurIsKiIjxC8ZJP/bCYnUSAiU6PS/se/6Me63UoliAu8FqrzDRX8FdgJMqFMXy45ISlfUZ1Gi6AJnqA==}
+  '@fastify/static@11.0.0':
+    resolution: {integrity: sha512-QCa8K1wesN35bBXnI0zmXJWjUoisrTtiaXJpbGBUjWH6vATzQ9B0Z4GVjmoF08N7CtLHAOvUWzpUqxrFIJBuMQ==}
 
   '@iconify-json/flagpack@1.2.10':
     resolution: {integrity: sha512-Bw2jyx/bHHEiIDUKEpDXndD8ODUdoU7EAY96Fv0Yj1hW/xa5TQKV3xuXBu6CYXvQnQApKeAoV82SeIQiPk9jsw==}
@@ -5957,7 +5957,7 @@ snapshots:
       http-errors: 2.0.1
       mime: 3.0.0
 
-  '@fastify/static@10.1.12':
+  '@fastify/static@11.0.0':
     dependencies:
       '@fastify/accept-negotiator': 2.1.0
       '@fastify/error': 4.2.0
@@ -9667,11 +9667,11 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitrify@0.32.0(@fastify/static@10.1.12)(@oxc-project/types@0.153.0)(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@types/node@26.6.11)(animate.css@4.1.1)(fastify@5.12.8)(jiti@2.7.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(quasar@2.36.0)(rollup@4.63.5)(srvx@1.0.8)(supports-color@5.5.0)(terser@5.51.2)(typescript@6.0.3)(vue-router@5.6.1(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.2.16)(rollup@4.63.5)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-build@7.4.1(supports-color@5.5.0))(yaml@2.9.1):
+  vitrify@0.32.0(@fastify/static@11.0.0)(@oxc-project/types@0.153.0)(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@types/node@26.6.11)(animate.css@4.1.1)(fastify@5.12.8)(jiti@2.7.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(quasar@2.36.0)(rollup@4.63.5)(srvx@1.0.8)(supports-color@5.5.0)(terser@5.51.2)(typescript@6.0.3)(vue-router@5.6.1(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.2.16)(rollup@4.63.5)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-build@7.4.1(supports-color@5.5.0))(yaml@2.9.1):
     dependencies:
       '@fastify/middie': 9.4.0
       '@fastify/one-line-logger': 2.2.1
-      '@fastify/static': 10.1.12
+      '@fastify/static': 11.0.0
       '@pinia/colada': 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       '@unocss/core': 66.12.0
       '@unocss/preset-uno': 66.12.0
