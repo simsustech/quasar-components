@@ -59,6 +59,49 @@ const dateInputRules: Rule[] = [
         color: 'var(--q-on-surface-variant, inherit)',
         opacity: '0.6'
       }
+      // The control is a row of segmented inputs, not one input: the value has to sit on the
+      // field's own centre line whatever variant the caller asked for (`dense`, `outlined`),
+      // and the icons belong on that line too. Without this the row was taller than a dense
+      // control, so the year dropped below the outline and the glyphs pinned to the top corner.
+      yield {
+        [symbols.selector]: (selector: string) =>
+          `${selector} .q-field__control`,
+        'align-items': 'center'
+      }
+      yield {
+        [symbols.selector]: (selector: string) =>
+          `${selector} .q-field__native`,
+        padding: '0',
+        height: 'auto',
+        'line-height': '1.4',
+        'font-variant-numeric': 'tabular-nums'
+      }
+      yield {
+        [symbols.selector]: (selector: string) =>
+          `${selector} .q-field__append`,
+        height: '100%',
+        'align-items': 'center'
+      }
+      // The separators were inline styles in the template; they read as part of the value, so
+      // they are dimmed and spaced here, beside the inputs they separate.
+      // The value is fixed-width (`DD` `MM` `YYYY` plus two separators) and the append slot adds
+      // two glyphs: a narrower field clips the year, which is a caller's width choice turning into a
+      // data-shaped bug. A floor is honest; a caller that wants more still wins.
+      yield {
+        [symbols.selector]: (selector: string) => `${selector}`,
+        'min-width': '11.75rem'
+      }
+      yield {
+        [symbols.selector]: (selector: string) =>
+          `${selector} .date-input-separator`,
+        flex: 'initial',
+        width: '1ch',
+        display: 'flex',
+        'align-items': 'center',
+        'justify-content': 'center',
+        'font-size': 'inherit',
+        opacity: '0.55'
+      }
     }
   ]
 ]

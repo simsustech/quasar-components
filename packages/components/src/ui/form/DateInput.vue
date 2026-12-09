@@ -1,10 +1,16 @@
 <template>
+  <!--
+    `stack-label` and `bottom-slots` are Quasar's label band and error band. Both are real
+    reservations inside a `dense` control: with no label to put in the first and no rule that can
+    fail without `required`, they took the height the value needed, so `dense outlined` rendered its
+    value *below* its own border. Ask for each only when it carries something.
+  -->
   <q-field
     :model-value="modelValue"
-    bottom-slots
+    :bottom-slots="Boolean(required)"
     :rules="validations"
-    :label="`${label}${required ? '*' : ''}`"
-    stack-label
+    :label="label ? `${label}${required ? '*' : ''}` : undefined"
+    :stack-label="Boolean(label)"
     lazy-rules
     class="date-input-field"
   >
@@ -31,20 +37,7 @@
             @input="onInput($event, part.key)"
             @keydown="onKeydown($event, index)"
           />
-          <span
-            v-if="index < parts.length - 1"
-            class="date-input-separator"
-            style="
-              flex: initial;
-              width: 1ch;
-              padding: 0;
-              margin: 0;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              height: 100%;
-              font-size: inherit;
-            "
+          <span v-if="index < parts.length - 1" class="date-input-separator"
             >-</span
           >
         </div>
