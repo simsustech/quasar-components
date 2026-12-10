@@ -82,13 +82,14 @@
       </div>
     </q-drawer>
 
-    <div
-      v-if="!miniState"
-      class="fullscreen q-drawer__backdrop gt-sm"
-      aria-hidden="true"
-      style="position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.32)"
-      @click="toggleLeftDrawer(false)"
-    />
+    <!--
+      The desktop rail closes with its own controls; there is no scrim here on purpose. A
+      hand-written `q-drawer__backdrop` was mounted at >=sm whenever the rail was expanded: it
+      borrowed Quasar's reserved class, so `.q-drawer__backdrop` resolved to two elements (the
+      strict-mode failure at 375px), and being a fixed overlay with no z-index it covered the app
+      bar on desktop — the opposite of ADR 0007 as amended, where the dimming scrim belongs to the
+      *overlay* drawer, whose z-index is 2999 against the header's 2000.
+    -->
 
     <q-footer class="h-80px lt-md">
       <slot name="footer" />
