@@ -14,7 +14,7 @@
   "dependencies": {
     "@fastify/static": "^11.0.0",
     "@quasar/extras": "^2.1.0",
-    "@simsustech/quasar-components": "^0.13.0",
+    "@simsustech/quasar-components": "^0.13.1",
     "@simsustech/quasar-components-preset": "workspace:*",
     "fastify": "^5.12.8",
     "maplibre-gl": "^6.21.0",

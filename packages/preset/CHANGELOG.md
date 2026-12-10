@@ -1,5 +1,55 @@
 # @simsustech/quasar-components-preset
 
+## 0.13.1
+
+### Patch Changes
+
+- 6f3fd2c: fix(form): the date field keeps its value inside its control
+
+  `dense outlined` drew the border around a box the value had already left: the segmented inputs
+  inherited a single-input line-height, and `stack-label`/`bottom-slots` reserved bands the 32px
+  control could not spare. The control now centres the row, the append glyphs sit on its line, and the
+  field has an `11.75rem` floor so a caller cannot ask for a width that clips `YYYY`.
+
+- 0599d54: chore(deps): refresh every dependency to its current release
+
+  The kit's own dependencies moved, so the published build now sits on
+  `maplibre-gl@6.21.0`, `@vueuse/core@15.1.0`, `libphonenumber-js@1.13.18` and
+  `quasar@2.36.0` (dev dependency and peer range unchanged at `^2.34.0`); the
+  preset rebuilds against `unocss@66.14.0`. No exported name, prop or type
+  changed — the gates that decide that (`build`, `knip`, `lint`) are green on the
+  new tree.
+
+  Three majors were in the batch and each needed a decision rather than a pin:
+
+  - `vitrify@0.32.0` and `quasar@2.36.0` came in whole; the dev app builds and
+    serves with them.
+  - `@fastify/static` stayed on 10.x (`^10.1.12`): `vitrify@0.32.0` declares
+    `@fastify/static: ^10.1.8` as a _peer_, so 11.0.0 is not a version this
+    workspace can hold while the dev server is a vitrify app.
+  - `typescript` stayed on 6.0.3: `vue-tsc@3.4.1` (its latest) resolves
+    `typescript/lib/tsc`, a subpath `typescript@7.0.2` no longer exports, and
+    `generate:types` is a build step here.
+
+- cacc7eb: `Md3Layout` renders the same tree on the server and at hydration: the header's menu button and the
+  drawer's scrim are placed by breakpoint classes (`lt-sm`, `gt-sm`) instead of `v-if="$q.screen…"`,
+  and the drawer's width is a constant rather than `$q.screen.lt.sm ? 300 : 360` — a prop the server
+  resolved with a placeholder screen and the client with a measured one.
+- 6584a87: `Md3Layout`'s rail opens collapsed on a desktop and closed on a phone, and one owner decides it.
+
+  The state used to be taken in `onMounted` from `$q.screen.gt.sm`, which is `0x0` until Quasar's
+  `onSSRHydrated` hand-over — a child's `onMounted` runs before it, so every desktop start opened
+  expanded. A single watcher on the first measured width initialises the rail and re-applies the rule
+  only when the breakpoint side changes; `@update:model-value` from the drawer now only mirrors
+  `leftDrawerOpen`, because routing it into `toggleLeftDrawer` let the drawer's own show cycle rewrite
+  `miniState` a tick after it was set.
+
+- 0bb8403: `Md3Layout` renders from the first frame. The layout sat behind `v-if="ready"`, a flag an app sets
+  from `onMounted`, so the server sent a document with an empty body and the client hydrated a
+  markup it had to invent — every component that reads `$q.screen` reported a hydration mismatch, and
+  `QLayout` kept the server's `min-height` for the life of the page. `ready` stays declared and is
+  ignored.
+
 ## 0.13.0
 
 ### Minor Changes
