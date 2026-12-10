@@ -34,7 +34,7 @@
       show-if-above
       :bordered="miniState"
       @hide="onDrawerHide"
-      @update:model-value="toggleLeftDrawer"
+      @update:model-value="onDrawerModel"
     >
       <template #mini>
         <div
@@ -103,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useQuasar } from 'quasar'
 
 import { QDrawer } from 'quasar'
@@ -127,21 +127,37 @@ const drawerRef = ref<QDrawer>()
 const leftDrawerOpen = ref(false)
 const miniState = ref(false)
 
-// MD3: when the rail is expanded on desktop, the drawer is a modal overlay
-// covering the content — show a scrim behind it (Quasar only renders its own
-// backdrop below the breakpoint)
-// Small screen: toggle leftDrawerOpen, large screen: toggle miniState
-// Prevent unresponsiveness with screen changes and drawer opened
+// The rail's *default* is a desktop decision, and it cannot be taken at `setup` or `onMounted`:
+// Quasar's `Screen` holds `0x0` until `$q.onSSRHydrated()`, which the root wrapper fires after its
+// own mount — a child's `onMounted` always runs first (measured in a stock Quasar CLI SSR app:
+// setup 0 0, onMounted 0 0 gt.sm false, one second later 1440 true). Reading it there is how the
+// rail ended up expanded on every desktop start.
+//
+// This is the single owner of `leftDrawerOpen`/`miniState` across a screen change: the first
+// measured width initialises the rail (docked and collapsed on a desktop, closed overlay on a
+// phone) and a later breakpoint crossing re-applies the same rule. A click that expands the rail
+// survives a resize within the same side of the breakpoint, which the old `$q.screen.height`
+// watcher did not.
+let railInitialised = false
+let railMobile = true
 watch(
-  () => $q.screen.height,
+  () => $q.screen.width,
   () => {
-    toggleLeftDrawer(false)
-    if (!import.meta.env.SSR && $q.screen.gt.sm) {
-      miniState.value = true
-    } else {
+    const width = $q.screen.width
+    if (width === 0) return // not measured yet: Quasar's SSR placeholder
+    const mobile = $q.screen.lt.sm
+    if (railInitialised && mobile === railMobile) return
+    railInitialised = true
+    railMobile = mobile
+    if (mobile) {
+      leftDrawerOpen.value = false
       miniState.value = false
+      return
     }
-  }
+    leftDrawerOpen.value = true
+    miniState.value = true
+  },
+  { immediate: true }
 )
 
 const toggleLeftDrawer = (val?: boolean) => {
@@ -163,6 +179,13 @@ const toggleLeftDrawer = (val?: boolean) => {
   }
 }
 
+// QDrawer emits `update:model-value` on its own show/hide cycle (and when `show-if-above` forces
+// showing). Routing that into `toggleLeftDrawer` let the drawer's own event rewrite `miniState`
+// — the rail collapsed by the default watcher was expanded again a tick later.
+const onDrawerModel = (val: boolean) => {
+  leftDrawerOpen.value = val
+}
+
 const toggleMiniState = (val?: boolean) => {
   if ($q.screen.gt.sm) {
     leftDrawerOpen.value = true
@@ -177,10 +200,4 @@ const onDrawerHide = () => {
   }
 }
 onClickOutside(drawerRef, () => toggleMiniState(true))
-
-onMounted(() => {
-  if ($q.screen.gt.sm) {
-    toggleMiniState(true)
-  }
-})
 </script>
