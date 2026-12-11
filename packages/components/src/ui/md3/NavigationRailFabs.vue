@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!showSticky">
+  <div>
     <q-btn
       v-if="busEmits.add && type === 'add'"
       id="fabAdd"
@@ -39,9 +39,14 @@
       @click="bus.emit(busEmits.edit)"
     />
   </div>
-  <q-page-sticky v-if="showSticky" position="bottom-right" :offset="[18, 18]">
+  <q-page-sticky position="bottom-right" :offset="[18, 18]">
+    <!-- Both placements render and a breakpoint class hides one of them, so the phone pair carries
+         its own ids and the add button its label: a consumer's locator and its assistive name both
+         hang off them. -->
     <q-btn
       v-if="busEmits.add && type === 'add'"
+      id="fabAddSticky"
+      :aria-label="addLabel"
       :class="{
         'lt-md': true,
         animated: !!seekAttention,
@@ -56,6 +61,7 @@
     />
     <q-btn
       v-if="busEmits.edit && type === 'edit'"
+      id="fabEditSticky"
       :class="{
         'lt-md': true,
         animated: !!seekAttention,
@@ -77,6 +83,7 @@ import { inject, toRefs } from 'vue'
 interface Props {
   addLabel?: string
   type?: 'add' | 'edit'
+  /** Accepted for compatibility; both placements render and the breakpoint classes choose. */
   showSticky?: boolean
   seekAttention?: boolean
   disable?: boolean
