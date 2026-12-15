@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="showSticky !== true">
     <q-btn
       v-if="busEmits.add && type === 'add'"
       id="fabAdd"
@@ -39,10 +39,13 @@
       @click="bus.emit(busEmits.edit)"
     />
   </div>
-  <q-page-sticky position="bottom-right" :offset="[18, 18]">
-    <!-- Both placements render and a breakpoint class hides one of them, so the phone pair carries
-         its own ids and the add button its label: a consumer's locator and its assistive name both
-         hang off them. -->
+  <q-page-sticky
+    v-if="showSticky !== false"
+    position="bottom-right"
+    :offset="[18, 18]"
+  >
+    <!-- The phone pair carries its own ids and the add button its label, so a consumer's locator
+         and its assistive name both hang off them when both placements render. -->
     <q-btn
       v-if="busEmits.add && type === 'add'"
       id="fabAddSticky"
@@ -83,7 +86,11 @@ import { inject, toRefs } from 'vue'
 interface Props {
   addLabel?: string
   type?: 'add' | 'edit'
-  /** Accepted for compatibility; both placements render and the breakpoint classes choose. */
+  /**
+   * Where the button lives. `false` renders the rail placement only, `true` the sticky one only
+   * (a layout's `fabs` slot renders twice and passes each), and an absent value renders both, told
+   * apart by their breakpoint classes.
+   */
   showSticky?: boolean
   seekAttention?: boolean
   disable?: boolean
