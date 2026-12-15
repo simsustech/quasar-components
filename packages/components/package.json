@@ -47,6 +47,11 @@
       "import": "./dist/md3.js",
       "src": "./src/ui/md3/index.ts"
     },
+    "./raster": {
+      "types": "./dist/types/ui/raster/index.d.ts",
+      "import": "./dist/raster.js",
+      "src": "./src/ui/raster/index.ts"
+    },
     "./phone": {
       "types": "./dist/types/ui/phone/index.d.ts",
       "import": "./dist/phone.js",
