@@ -1,5 +1,42 @@
 # @simsustech/quasar-components
 
+## 0.14.0
+
+### Minor Changes
+
+- 8fd6294: RasterLayout: the shell the Raster style was missing, exported as `./raster`.
+  
+  `Md3Layout` is MD3 chrome by name and by measure — rail width, row height and active marker are all
+  MD3 decisions — so an app on the Raster style had no shell it could inherit. `RasterLayout` is that
+  shell: rail, header and page frame at Raster's measure, style-neutral props, and the same
+  render-from-the-first-frame contract as the rest of the kit (a shell held back until `onMounted` is a
+  shell the server never sends, which hydrates as a markup mismatch).
+  
+  A new public export is a minor bump: `@simsustech/quasar-components@0.13.x` consumers keep working,
+  and a consumer opting into Raster imports `RasterLayout` from `@simsustech/quasar-components/raster`.
+
+### Patch Changes
+
+- 87983da: Md3Layout: no second `q-drawer__backdrop` at desktop widths.
+  
+  The layout mounted its own fixed scrim to close an expanded rail, and it borrowed Quasar's reserved
+  class name. Two consequences: `.q-drawer__backdrop` resolved to two elements, so an app asserting
+  "the scrim is hidden while the drawer is closed" failed with a strict-mode violation; and the scrim
+  had no z-index, so on desktop it covered the app bar and swallowed its clicks — the opposite of what
+  ADR 0007 as amended asks for, where the dimming scrim belongs to the overlay drawer (z-index 2999
+  against the header's 2000) and the desktop rail leaves the header reachable. The rail still closes
+  with its own controls.
+- f176e36: Md3Layout: both FAB placements render, and each button is addressable by its own id.
+  
+  `showSticky` chose the placement at render time, so a consumer that always asked for the sticky one
+  rendered only the `lt-md` button and had no FAB at all on a desktop. Both placements render now,
+  each hidden outside its own breakpoint, and the prop stays accepted for compatibility.
+  
+  The phone buttons carried no ids of their own, and once both render a shared `fabAdd` matches two
+  elements in every consumer that addresses the FAB by id. `fabAddSticky` and `fabEditSticky` are new;
+  `fabAddSticky` carries the same `addLabel` as the plain button. `#fabAdd`/`#fabEdit` are the plain
+  (desktop) buttons — a consumer on a phone addresses the sticky ids.
+
 ## 0.13.1
 
 ### Patch Changes
