@@ -15,7 +15,7 @@
              renders differently on the server (which has no viewport) than on the client, and every
              route then hydrates a markup the server never sent. -->
         <q-btn
-          class="raster-layout__menu"
+          class="raster-layout__menu min-h-11! min-w-11!"
           flat
           dense
           round
@@ -40,16 +40,19 @@
       :mini-to-overlay="false"
       show-if-above
       :breakpoint="1023"
-      class="raster-layout__rail"
+      class="raster-layout__rail bg-surface-container-low border-r border-outline-variant"
     >
       <template #mini>
         <div class="column fit no-wrap">
-          <div class="raster-layout__head">
+          <div
+            class="raster-layout__head flex items-center gap-1 px-2 py-1 min-h-10 border-b border-outline-variant [&>*]:min-w-0"
+          >
             <q-btn
               flat
               dense
               round
               size="sm"
+              class="min-h-11! min-w-11!"
               :aria-label="lang.menu"
               icon="i-mdi-menu"
               @click="toggleRail()"
@@ -63,12 +66,15 @@
         </div>
       </template>
       <div class="column fit no-wrap">
-        <div class="raster-layout__head">
+        <div
+          class="raster-layout__head flex items-center gap-1 px-2 py-1 min-h-10 border-b border-outline-variant [&>*]:min-w-0"
+        >
           <q-btn
             flat
             dense
             round
             size="sm"
+            class="min-h-11! min-w-11!"
             :aria-label="lang.close"
             icon="i-mdi-menu-close"
             @click="toggleRail(false)"
@@ -95,7 +101,7 @@
       :breakpoint="1024"
       show-if-above
       :aria-label="contextTitle ?? lang.context"
-      class="raster-layout__context"
+      class="raster-layout__context bg-surface-container-low border-l border-outline-variant"
     >
       <div class="column full-height">
         <q-item-label header tag="div" class="q-px-md q-pt-sm q-pb-xs">
@@ -111,7 +117,10 @@
          `QLayout` counts a footer into its height and `QPage` reads that height for its inline
          `min-height`: a footer after the container registers its height only once the page has
          hydrated, and every route then hydrates to a different height than the server sent. -->
-    <q-footer v-if="$slots.footer" class="raster-layout__footer">
+    <q-footer
+      v-if="$slots.footer"
+      class="raster-layout__footer border-t border-outline-variant hidden lt-md:block"
+    >
       <!-- The phone projection of the rail: the active role's destinations plus More. -->
       <slot name="footer" />
     </q-footer>
@@ -194,48 +203,8 @@ onMounted(() => {
     contextOpen.value = true
   }
 })
+// The frame's geometry — the rail's and the context column's ground and hairline, the head row's
+// measure, the 44px targets — lives in `@simsustech/quasar-components-preset`
+// (`src/styles/raster-layout.ts`): a scoped block here would outrank a consumer's brand layer, and a
+// rule nobody can override is a rule a consumer works around. This template writes the class names.
 </script>
-
-<style>
-/* Geometry, not layering: unocss-preset-quasar orders marginals 2000 < overlay drawer 3000
-   (scrim 2999) < menus and dialogs 6000, so an open drawer dims the app bar rather than sitting
-   under it. No z-index belongs in this file.
-
-   Every number below is a role from the style rather than a value of its own: the rail's edge and
-   the footer's rule are the 1px hairline (`--q-outline-variant`), the rail's ground is one step
-   down the surface ramp, the head row is the toolbar's 40px, and the bar's toggle is the 44px
-   target. The two widths are props, stated by the caller. */
-.raster-layout__rail {
-  background: var(--q-surface-container-low, transparent);
-  border-right: 1px solid var(--q-outline-variant, transparent);
-}
-.raster-layout__context {
-  background: var(--q-surface-container-low, transparent);
-  border-left: 1px solid var(--q-outline-variant, transparent);
-}
-.raster-layout__head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 8px;
-  border-bottom: 1px solid var(--q-outline-variant, transparent);
-}
-.raster-layout__menu,
-.raster-layout__head .q-btn {
-  min-width: 44px;
-  min-height: 44px;
-}
-.raster-layout__footer {
-  border-top: 1px solid var(--q-outline-variant, transparent);
-}
-
-/* A touch screen reaches a control with a thumb: every header control is a 44px target there,
-   whatever its visual box. */
-@media (max-width: 599.98px) {
-  .q-header .q-btn {
-    min-height: 44px;
-    min-width: 44px;
-  }
-}
-</style>

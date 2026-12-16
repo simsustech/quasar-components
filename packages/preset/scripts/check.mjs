@@ -170,6 +170,37 @@ function checkComponentRules() {
   }
 }
 
+/**
+ * Job 3: a component states its styling in utilities, never in its own `<style>`.
+ *
+ * The kit's whole styling story is UnoCSS: a component writes class names and
+ * the consumer's sheet does the rest. A `<style>` block would be a scoped
+ * authority the consumer cannot reach — a rule nobody can override is a rule a
+ * consumer works around — so it is a build failure here, not a review note.
+ * `RasterLayout.vue` is the case that taught it: the frame's hairline, ground and
+ * 40px head row lived in the component while the app carried a near-copy, and one
+ * width was stated four times across two presets.
+ */
+function checkNoComponentStyle() {
+  const problems = []
+  for (const file of templates()) {
+    const text = readFileSync(file, 'utf8')
+    if (/<style[^>]*>/.test(text))
+      problems.push(`${rel(file)}: a <style> block`)
+  }
+  if (problems.length > 0) {
+    fail(
+      [
+        'a component carries its own CSS; the kit styles with UnoCSS only:',
+        ...problems.map((p) => `  ${p}`),
+        'Write the utility in the template, or put the rule in src/rules.ts when a utility',
+        'cannot express the selector.'
+      ].join('\n')
+    )
+  }
+}
+
 checkTemplates()
 checkComponentRules()
+checkNoComponentStyle()
 console.log('check: templates and rules agree')
